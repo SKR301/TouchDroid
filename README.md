@@ -1,57 +1,24 @@
 # TouchDroid
 
-TouchDroid is an Android app that allows users to remotely control a Windows computer via a local network. It emulates input devices such as touchpad and keyboard. To make this possible, the TouchServer app must be installed and running on the Windows OS. TouchServer acts as a mediator between TouchDroid and the host OS, translating input data into commands that the host OS can understand.
+TouchDroid is planned as an iPhone-first Progressive Web App (PWA) that turns a phone into a wireless touchpad for a Linux PC. The phone connects to the companion TouchDroidServer on the same local network.
 
-An older version of the application is available via [this repository](https://apt.izzysoft.de/fdroid/index/apk/com.akshayaap.touchdroid) and on the [F-Droid](https://f-droid.org/packages/com.akshayaap.touchdroid) repository.
+This README describes the clean-start project direction. Older Android application code in this repository is outside the current product scope and is not a statement of implemented features.
 
-## Technologies
+## MVP Scope
 
-### Desktop Server Application
+- Connection and Touchpad screens.
+- Pair with the desktop server by scanning its QR code or entering connection details manually.
+- Move the pointer with one-finger relative motion.
+- Use dedicated left-click and right-click buttons, double left-click, and wheel scrolling.
+- Connect to one desktop server at a time over the same local network.
+- Show connection state, connection loss, and actionable setup errors.
 
-- C++
-- C#
+The companion desktop server targets Linux Wayland first. Remote access, Windows, and macOS support are future work, not part of this MVP.
 
-### Android Application
+## Connection Security
 
-- Java v17
-- Android Studio
+Control traffic is planned to use a secure WebSocket (`wss://`). The QR code can carry the server address and a short-lived pairing token, but it does not make the server's TLS certificate trusted. The iPhone certificate trust and local connection flow must be proven on a physical device before the full touchpad workflow is built.
 
-## Setup
+## Project Status
 
-### For Users
-
-1. Download the [TouchServer](https://github.com/vitaminncpp/TouchServer) repository's zip file.
-2. Install the TouchDroid APK on your Android device.
-3. Extract the contents of the TouchServer.zip file to your preferred location on your Windows PC.
-4. Run the `UI.exe` file.
-5. Now, you can control the server using TouchDroid.
-6. Open the TouchDroid app on your Android device.
-7. The app will connect to the server automatically.
-8. You will see a touch area, left and right buttons, and a wheel on the app interface, which you can use to control the Windows computer remotely.
-
-Note: **The mobile device and the server must be on the same network.** For more information, see the [documentation](https://www.github.com/vitaminncpp/Documentation).
-
-## Usage
-
-To use the program:
-
-1. Press `Start` from the desktop GUI to start.
-2. Press `Stop` from the desktop GUI to stop.
-3. You can now easily control your computer using your Android device as a touchpad.
-
-## Screenshots
-
-Some screenshots of the program:
-
-- ***Under progress***
-
-## Donate
-
-If you find this application useful, you can donate to the developer:
-
-- PayPal: [https://paypal.me/akshayaap](https://paypal.me/akshayaap)
-
-## Contributors
-
-- [Akshay Parmar](https://github.com/vitaminncpp) (@vitaminncpp)
-- [Saurav Kumar](https://github.com/SKR301) (@SKR301)
+The PWA and server workflows are in planning and feasibility testing. This project is not yet ready for end-user setup. The frontend framework and build instructions will be documented after they are selected and verified.
